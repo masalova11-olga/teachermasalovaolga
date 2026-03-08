@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Репетитор по английскому | Ольга Масалова</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Основная палитра - Морская волна */
+            --ocean-deep: #006994;        /* Глубокий океан */
+            --ocean-main: #008B9E;        /* Основной синий */
+            --sea-wave: #00A8B5;          /* Морская волна */
+            --turquoise: #40E0D0;         /* Бирюза */
+            --aqua-light: #7FFFD4;        /* Светлая аква */
+            --sea-foam: #9FE2BF;          /* Морская пена */
+            --lagoon: #00B4D8;            /* Лагуна */
+            --cyan-bright: #00CED1;       /* Яркий циан */
+            
+            /* Акценты */
+            --coral-accent: #FF7F7F;      /* Коралловый акцент */
+            --sunset: #FFB347;            /* Закат */
+            
+            /* Нейтральные */
+            --dark: #1A3A4A;
+            --text-gray: #4A6B7A;
+            --light: #E8F4F8;
+            --white: #FFFFFF;
+            
+            /* Градиенты */
+            --gradient-ocean: linear-gradient(135deg, #006994 0%, #00A8B5 50%, #40E0D0 100%);
+            --gradient-wave: linear-gradient(135deg, #008B9E 0%, #00B4D8 100%);
+            --gradient-foam: linear-gradient(135deg, #7FFFD4 0%, #9FE2BF 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(232,244,248,0.95) 100%);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 139, 158, 0.15);
+            border-bottom: 3px solid var(--turquoise);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.6rem;
+            background: var(--gradient-ocean);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--ocean-main);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-wave);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            background: var(--gradient-ocean);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 139, 158, 0.4);
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 139, 158, 0.6);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 140px 5% 80px;
+            background: linear-gradient(135deg, #E8F4F8 0%, #B8E6E8 50%, #7FFFD4 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Декоративные волны на фоне */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(64, 224, 208, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 180, 216, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        h1 span {
+            background: var(--gradient-ocean);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Место для фото преподавателя */
+        .photo-frame {
+            width: 420px;
+            height: 520px;
+            background: var(--white);
+            border: 6px solid var(--turquoise);
+            border-radius: 40px;
+            position: relative;
+            transform: rotate(4deg);
+            overflow: hidden;
+            box-shadow: 
+                0 0 0 10px rgba(64, 224, 208, 0.2),
+                0 0 0 20px rgba(0, 168, 181, 0.1),
+                30px 30px 60px rgba(0, 105, 148, 0.3);
+            transition: transform 0.5s;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--sea-wave) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* --- Services / Pricing Section --- */
+        .services {
+            padding: 100px 5%;
+            background: linear-gradient(180deg, #FFFFFF 0%, #E8F4F8 100%);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 70px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            color: var(--ocean-deep);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 8px;
+            background: var(--gradient-ocean);
+            border-radius: 10px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 50px 35px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            box-shadow: 0 10px 40px rgba(0, 139, 158, 0.12);
+            overflow: hidden;
+        }
+
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--gradient-ocean);
+        }
+
+        .price-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 139, 158, 0.25);
+        }
+
+        .price-card.featured {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0FFFF 100%);
+            border: 3px solid var(--turquoise);
+            transform: scale(1.08);
+            box-shadow: 0 20px 60px rgba(0, 139, 158, 0.3);
+        }
+        
+        .price-card.featured:hover {
+            transform: scale(1.08) translateY(-15px);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 25px;
+            right: -35px;
+            background: var(--gradient-ocean);
+            color: white;
+            padding: 8px 40px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 15px rgba(0, 139, 158, 0.4);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            filter: drop-shadow(0 4px 8px rgba(0, 139, 158, 0.3));
+        }
+
+        .service-title {
+            font-size: 1.7rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: var(--ocean-deep);
+        }
+
+        .service-desc {
+            font-size: 1rem;
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            min-height: 70px;
+            line-height: 1.5;
+        }
+
+        .price-tag {
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: var(--gradient-ocean);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, #F0FFFF 0%, #E8F4F8 100%);
+            padding: 25px;
+            border-radius: 20px;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .features-list li::before {
+            content: '✓';
+            background: var(--gradient-ocean);
+            color: white;
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 100px 5%;
+            background: var(--gradient-ocean);
+            color: white;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+        }
+
+        .about-stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #0A4A5A 100%);
+            color: white;
+            padding: 70px 5%;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            margin: 20px 0;
+            color: var(--aqua-light);
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            background: var(--turquoise);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            margin-top: 50px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 30px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 120px;
+            }
+
+            .hero-text {
+                margin-bottom: 60px;
+            }
+
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .photo-frame {
+                width: 320px;
+                height: 400px;
+            }
+
+            nav ul {
+                display: none;
+            }
+            
+            .price-card.featured {
+                transform: scale(1);
+            }
+
+            .about-stats {
+                gap: 40px;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">English<span>Olga</span></a>
+        <nav>
+            <ul>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#services">Услуги и Цены</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="cta-btn">Записаться</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Английский с <span>Ольгой Масаловой</span></h1>
+            <p>Современный репетитор английского языка. Помогу заговорить, сдать экзамены и полюбить язык без зубрежки.</p>
+            <a href="#services" class="cta-btn" style="padding: 18px 45px; font-size: 1.2rem;">Выбрать формат</a>
+        </div>
+        <div class="hero-image">
+            <div class="photo-frame">
+                <!-- Место для фото: замените на реальное фото Ольги -->
+                <div class="photo-placeholder">
+                    📸<br>Ваше фото здесь
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>Почему выбирают меня?</h2>
+        <p style="max-width: 700px; margin: 0 auto; font-size: 1.2rem; line-height: 1.8;">
+            Я создаю комфортную атмосферу для обучения, где каждый ученик чувствует поддержку и видит реальный прогресс. 
+            Мои методики основаны на современных исследованиях в области лингвистики и педагогики.
+        </p>
+        <div class="about-stats">
+            <div class="stat-item">
+                <span class="stat-number">8+</span>
+                <span class="stat-label">лет опыта</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">учеников</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">95%</span>
+                <span class="stat-label">сдают экзамены</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Pricing Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Форматы обучения и цены</h2>
+        
+        <div class="pricing-grid">
+            
+            <!-- Card 1: Group -->
+            <div class="price-card">
+                <div class="service-icon">👥</div>
+                <div class="service-title">Групповые занятия</div>
+                <div class="service-desc">
+                    Онлайн-группы от 4 до 6 человек. Идеально для практики общения и поддержки мотивации.
+                </div>
+                <div class="price-tag">1000₽</div>
+                <span class="price-period">60 минут</span>
+                <ul class="features-list">
+                    <li>Мини-группы (4-6 чел)</li>
+                    <li>Живое общение с учениками</li>
+                    <li>Интерактивные платформы</li>
+                    <li>Домашние задания</li>
+                    <li>Общее чат-сообщество</li>
+                </ul>
+                <a href="#contact" class="cta-btn" style="width: 100%; text-align: center;">Вступить в группу</a>
+            </div>
+
+            <!-- Card 2: Individual (Featured) -->
+            <div class="price-card featured">
+                <div class="card-badge">Популярный</div>
+                <div class="service-icon">🚀</div>
+                <div class="service-title">Индивидуально</div>
+                <div class="service-desc">
+                    Персональная программа под ваши цели. Максимальное внимание преподавателя.
+                </div>
+                <div class="price-tag">1500₽</div>
+                <span class="price-period">60 минут</span>
+                <ul class="features-list">
+                    <li>Программа под вас</li>
+                    <li>Гибкий график</li>
+                    <li>Разбор всех ошибок</li>
+                    <li>Поддержка в чате 24/7</li>
+                    <li>Персональные материалы</li>
+                </ul>
+                <a href="#contact" class="cta-btn" style="width: 100%; text-align: center;">Записаться</a>
+            </div>
+
+            <!-- Card 3: Exam Prep -->
+            <div class="price-card">
+                <div class="service-icon">🎓</div>
+                <div class="service-title">ОГЭ и ЕГЭ</div>
+                <div class="service-desc">
+                    Интенсивная подготовка к экзаменам. Разбор стратегий, ловушек и критериев оценки.
+                </div>
+                <div class="price-tag">2500₽</div>
+                <span class="price-period">60 минут</span>
+                <ul class="features-list">
+                    <li>Разбор всех частей экзамена</li>
+                    <li>Пробные тесты</li>
+                    <li>Упор на Speaking и Writing</li>
+                    <li>Психологическая подготовка</li>
+                    <li>Гарантия результата</li>
+                </ul>
+                <a href="#contact" class="cta-btn" style="width: 100%; text-align: center;">Подготовиться</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <h2>Запишитесь на пробный урок</h2>
+        <p>Свяжитесь со мной, чтобы обсудить детали и выбрать удобное время.</p>
+        <a href="#" class="cta-btn" style="background: var(--white); color: var(--ocean-main); padding: 18px 45px; font-size: 1.2rem;">Написать в Telegram</a>
+        
+        <div class="social-links">
+            <a href="#">✈</a>
+            <a href="#">📞</a>
+            <a href="#">📧</a>
+        </div>
+        
+        <div class="copyright">
+            © 2024 Ольга Масалова. Репетитор английского языка. Все права защищены.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.price-card, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
